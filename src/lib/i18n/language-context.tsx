@@ -1,5 +1,6 @@
 "use client";
 
+import { changesInPlace, hasBothLanguages } from "@/lib/i18n/pages";
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { translations } from "./translations";
@@ -69,13 +70,10 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
       router.push(currentPath.replace(/^\/en\/solutions/, '/oplossingen'));
       return;
     }
+    if (changesInPlace(currentPath)) return;
     if (lang === "en" && !currentPath.startsWith('/en')) {
-      // Switch to English - add /en to path
-      if (currentPath === '/') {
-        router.push('/en');
-      } else {
-        router.push(`/en${currentPath}`);
-      }
+      // Switch to English: the same page when it exists in English, else the English home page
+      router.push(currentPath !== '/' && hasBothLanguages(currentPath) ? `/en${currentPath}` : '/en');
     } else if (lang === "nl" && currentPath.startsWith('/en')) {
       // Switch to Dutch - remove /en from path
       const newPath = currentPath.replace(/^\/en/, '') || '/';

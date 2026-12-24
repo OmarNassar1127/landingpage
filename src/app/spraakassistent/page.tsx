@@ -39,13 +39,6 @@ export const metadata: Metadata = {
         alt: "Virelio AI Spraakassistent - Automatiseer klantgesprekken",
       },
     ],
-    videos: [
-      {
-        url: "https://virelio.nl/voice-ai/demo.mp4",
-        width: 1920,
-        height: 1080,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",

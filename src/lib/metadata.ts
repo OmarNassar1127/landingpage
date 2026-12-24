@@ -1,3 +1,4 @@
+import { hasBothLanguages } from "@/lib/i18n/pages";
 import { Metadata } from "next";
 import { siteConfig } from "./config";
 
@@ -38,10 +39,13 @@ export function generateMetadata({
     metadataBase: new URL(siteConfig.url),
     alternates: {
       canonical: url,
-      languages: {
-        en: pathname.startsWith('/en') ? url : `${siteConfig.url}/en${pathname || '/'}`,
-        nl: pathname.startsWith('/en') ? `${siteConfig.url}${pathname.replace('/en', '') || '/'}` : url,
-      },
+      // Only a page that exists in both languages names the other one; the solutions set their own (alternatesFor).
+      ...(hasBothLanguages(pathname) && {
+        languages: {
+          en: pathname.startsWith('/en') ? url : `${siteConfig.url}/en${pathname === '/' ? '' : pathname}`,
+          nl: pathname.startsWith('/en') ? `${siteConfig.url}${pathname.replace('/en', '') || '/'}` : url,
+        },
+      }),
     },
     openGraph: {
       type,
