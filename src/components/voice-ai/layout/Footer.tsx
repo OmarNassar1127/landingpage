@@ -32,7 +32,7 @@ export default function Footer({ currentLang }: FooterProps) {
               <span className="text-lg font-bold text-slate-900">{t.company.name}</span>
             </div>
             <span className="text-gray-500 text-sm">
-              © {currentYear} {t.footer.copyright}
+              © <span suppressHydrationWarning>{currentYear}</span> {t.footer.copyright}
             </span>
           </div>
 

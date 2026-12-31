@@ -218,7 +218,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-border/50 mt-16 pt-8">
           <p className="text-xs text-muted-foreground text-center">
-            &copy; {new Date().getFullYear()} Virelio. {t.footer.rights}
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> Virelio. {t.footer.rights}
           </p>
         </div>
       </div>
